@@ -1,0 +1,140 @@
+<template>
+  <style>
+    /* 共用樣式：字型、底色、地面、大字、墨線卡片、標籤（每個畫面檔都貼同一份） */
+    @font-face{font-family:"Noto Sans TC";src:url("assets/fonts/NotoSansTC-VF.ttf") format("truetype");font-weight:100 900}
+    #root{position:absolute;inset:0;overflow:hidden;font-family:"Noto Sans TC",sans-serif;font-weight:900;color:#fff}
+    #root *{box-sizing:border-box}
+    .page{position:absolute;inset:0}
+    .ground{position:absolute;inset:0}
+    .floor{position:absolute;left:0;top:1610px;width:1080px;height:310px;background:rgba(0,0,0,.18)}
+    .abs{position:absolute}
+    .layer{position:absolute;left:0;top:0;width:1080px;height:1500px}
+    .big{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-weight:900;color:#ffd75e;letter-spacing:.01em;line-height:1.2}
+    .big.white{color:#fff}
+    .card{position:absolute;background:#fff8e6;border:9px solid #12294a;border-radius:30px;color:#12294a}
+    .chip{position:absolute;height:110px;border-radius:20px;border:6px solid #12294a;color:#fff;font-size:64px;line-height:98px;padding:0 28px;white-space:nowrap}
+    .pill{position:absolute;height:128px;border-radius:64px;border:7px solid #12294a;background:#fff8e6;color:#12294a;font-size:64px;line-height:110px;padding:0 34px;white-space:nowrap}
+    .ctitle{position:absolute;color:#12294a;font-size:76px;line-height:92px;font-weight:900;white-space:nowrap}
+    .line{position:absolute;height:22px;border-radius:11px;background:#b9c2cf}
+    .mid{position:absolute;text-align:center}
+    .mid > *{position:relative;display:inline-block}
+
+    /* 這一幕自己的樣式：量尺（長條、左右兩段的顏色、門檻線）和錢幣被拿走後留下的虛線圈 */
+    .rail{position:absolute;left:60px;top:800px;width:960px;height:170px;border-radius:44px;background:#fff8e6;border:9px solid #12294a;overflow:hidden}
+    .fill{position:absolute;top:0;height:152px}
+    .gate{position:absolute;left:534px;top:776px;width:12px;height:224px;border-radius:6px;background:#12294a}
+    .slot{position:absolute;width:140px;height:140px;border-radius:70px;border:7px dashed #12294a}
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <!-- 小圖：這一幕用到的圖案。id 前面都加 s2-，才不會跟別幕撞名 -->
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="s2-sym-coin" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#ffd75e" stroke="#12294a" stroke-width="9"/><circle cx="60" cy="60" r="34" fill="none" stroke="#d3a24a" stroke-width="7"/><path d="M60 36 V84 M48 46 H68 Q76 46 76 54 Q76 61 68 61 H52 Q44 61 44 68 Q44 75 52 75 H74" fill="none" stroke="#12294a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="s2-sym-coin-red" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#d9573f" stroke="#12294a" stroke-width="9"/><circle cx="60" cy="60" r="34" fill="none" stroke="#b9432e" stroke-width="7"/><path d="M60 36 V84 M48 46 H68 Q76 46 76 54 Q76 61 68 61 H52 Q44 61 44 68 Q44 75 52 75 H74" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="s2-sym-ok" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#3f9b74" stroke="#12294a" stroke-width="8"/><path d="M28 52 L44 68 L73 36" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs></svg>
+
+    <!-- 這一幕的東西：兩句旁白共用同一頁，底色不換，量尺留著接著用 -->
+    <div id="s2-page" class="page">
+      <div class="ground" style="background:#3f6a80"></div>
+      <div class="floor"></div>
+
+      <!-- 大字：同一個位置依序換四次 -->
+      <div id="s2-bigA" class="big" style="top:352px;font-size:150px">5,000 元以下</div>
+      <div id="s2-bigB" class="big" style="top:312px;font-size:216px">不用扣稅</div>
+      <div id="s2-bigC" class="big" style="top:354px;font-size:146px">超過 5,000 元</div>
+      <div id="s2-bigD" class="big" style="top:318px;font-size:206px">先扣 20%</div>
+
+      <!-- 上半：量尺。長條分左右兩段，中間是門檻線，錢幣在長條裡當滑塊 -->
+      <div id="s2-meter" class="layer">
+        <div class="mid" style="left:240px;top:640px;width:600px"><div id="s2-limit" class="pill">5,000 元</div></div>
+        <div id="s2-rail" class="rail">
+          <div id="s2-fillL" class="fill" style="left:0;width:474px;background:#3f9b74"></div>
+          <div id="s2-fillR" class="fill" style="left:471px;width:471px;background:#d9573f"></div>
+        </div>
+        <div id="s2-gate" class="gate"></div>
+        <svg id="s2-coin" class="abs" style="left:229px;top:810px;width:150px;height:150px"><use href="#s2-sym-coin"/></svg>
+      </div>
+
+      <!-- 下半：一張大卡。句 2 放「不用扣稅」＋錢幣＋大勾勾章 -->
+      <div id="s2-card" class="card" style="left:60px;top:1040px;width:960px;height:420px">
+        <div id="s2-ansA" class="abs" style="left:0;top:0;width:600px;height:402px">
+          <div class="ctitle" style="left:60px;top:40px">不用扣稅</div>
+          <svg class="abs" style="left:56px;top:192px;width:150px;height:150px"><use href="#s2-sym-coin"/></svg>
+          <svg class="abs" style="left:218px;top:192px;width:150px;height:150px"><use href="#s2-sym-coin"/></svg>
+          <svg class="abs" style="left:380px;top:192px;width:150px;height:150px"><use href="#s2-sym-coin"/></svg>
+        </div>
+      </div>
+      <svg id="s2-ok" class="abs" style="left:660px;top:1110px;width:280px;height:280px"><use href="#s2-sym-ok"/></svg>
+
+      <!-- 下半（句 3）：同一張卡，裡面換成五枚錢幣（先排在卡片正中間）；最右邊那一枚變紅、被手帶到下面，其他四枚往上讓，卡片上緣彈出紅標 -->
+      <div id="s2-row" class="layer">
+        <svg id="s2-m1" class="abs" style="left:117px;top:1175px;width:150px;height:150px"><use href="#s2-sym-coin"/></svg>
+        <svg id="s2-m2" class="abs" style="left:291px;top:1175px;width:150px;height:150px"><use href="#s2-sym-coin"/></svg>
+        <svg id="s2-m3" class="abs" style="left:465px;top:1175px;width:150px;height:150px"><use href="#s2-sym-coin"/></svg>
+        <svg id="s2-m4" class="abs" style="left:639px;top:1175px;width:150px;height:150px"><use href="#s2-sym-coin"/></svg>
+        <div id="s2-slot" class="slot" style="left:818px;top:1180px"></div>
+      </div>
+      <div id="s2-m5" class="abs" style="left:813px;top:1175px;width:150px;height:150px">
+        <svg class="abs" style="left:0;top:0;width:150px;height:150px"><use href="#s2-sym-coin"/></svg>
+        <svg id="s2-m5-red" class="abs" style="left:0;top:0;width:150px;height:150px"><use href="#s2-sym-coin-red"/></svg>
+      </div>
+      <!-- 紅標跨在卡片的上緣、空位的正上方（字要留在 y 1248 以上；被拿走的紅錢幣是圖，可以留在下面） -->
+      <div id="s2-tax" class="chip" style="left:650px;top:984px;background:#d9573f">先扣 20%</div>
+    </div>
+  </div>
+  <script>
+    // 時間軸：這一幕從整支片的第 2.78 秒開始。at(整支片的秒數) 會換算成這一幕自己的秒數
+    (function () {
+      const T0 = 2.78;
+      const at = (abs) => +(abs - T0).toFixed(3);
+      const tl = gsap.timeline({ paused: true });
+      // 三個常用動作。出現：往上滑 26px、0.28 秒。消失：0.14 秒（用 to，不用 fromTo）。彈出：從 0.6 倍放大、0.18 秒
+      const show = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, at(t));
+      const hide = (sel, t) => tl.to(sel, { opacity: 0, y: -22, duration: 0.14, ease: "power1.in" }, at(t));
+      const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, at(t));
+      // 讓位：上面那一組先放在偏中間，下面的卡要出現時，上面往上移、卡從下面推上來（兩個同時、0.35 秒）
+      // d 是先往下放多少 px；s 是上面那一組先放大幾倍（不寫就是不放大）
+      const lift = (topSel, cardSel, d, t, s) => {
+        tl.fromTo(topSel, { y: d, scale: s || 1 }, { y: 0, scale: 1, duration: 0.35, ease: "power2.inOut" }, at(t));
+        tl.fromTo(cardSel, { opacity: 0, y: d }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.inOut" }, at(t));
+      };
+
+      // 換幕：從下面推上來
+      tl.fromTo("#s2-page", { y: 1920 }, { y: 0, duration: 0.42, ease: "power2.inOut" }, 0);
+
+      // 句 2：每張獎金五千元以下，不用扣所得稅。（3.08–6.29）
+      tl.fromTo("#s2-coin", { opacity: 0, y: -150 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, at(3.48)); // 「每張獎金」：錢幣落在線的左邊
+      show("#s2-gate", 3.94);                         // 「五千元」
+      pop("#s2-limit", 3.94);
+      tl.fromTo("#s2-fillL", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, at(4.44)); // 「以下」：左半段亮綠
+      lift("#s2-meter", "#s2-card", 150, 4.64);       // 「不用扣」：量尺往上讓，大卡推上來
+      hide("#s2-bigA", 4.72);
+      show("#s2-bigB", 4.86);
+      pop("#s2-ok", 5.35);
+
+      // 句 3：超過五千元，會先扣掉百分之二十。（6.51–9.10）量尺留著，卡片內容換掉
+      tl.to(["#s2-ansA", "#s2-ok"], { opacity: 0, duration: 0.14, ease: "power1.in" }, at(6.38));
+      hide("#s2-bigB", 6.4);
+      show("#s2-bigC", 6.52);                         // 「超過」
+      pop("#s2-m1", 6.48);                            // 五枚錢幣一枚一枚彈出
+      pop("#s2-m2", 6.53);
+      pop("#s2-m3", 6.58);
+      pop("#s2-m4", 6.63);
+      pop("#s2-m5", 6.68);
+      tl.to("#s2-coin", { x: 472, duration: 0.4, ease: "power2.inOut" }, at(6.74));   // 「五千元」：錢幣滑到線的右邊
+      tl.fromTo("#s2-fillR", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, at(7.04)); // 右半段亮起
+      tl.fromTo("#s2-slot", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, at(7.66));
+      tl.fromTo("#s2-m5-red", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, at(7.73)); // 「扣掉」：手壓到的那一刻變紅
+      hide("#s2-bigC", 8.03);                        // 「百分之二十」
+      show("#s2-bigD", 8.15);
+      tl.to("#s2-row", { y: -70, duration: 0.3, ease: "power2.inOut" }, at(8.15));    // 剩下四枚往上讓
+      tl.to("#s2-m5", { y: 95, duration: 0.3, ease: "power2.inOut" }, at(8.15));      // 紅的那一枚被手帶到下面（手在 hand.html，同一時間、同一段距離）
+      pop("#s2-tax", 8.4);
+
+      // 換幕：整頁往上推
+      tl.to("#s2-page", { y: -1920, duration: 0.42, ease: "power2.inOut" }, at(9.28));
+
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

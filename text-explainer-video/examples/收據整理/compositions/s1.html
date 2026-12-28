@@ -1,0 +1,83 @@
+<template>
+  <style>
+    /* ── 共用樣式（每個畫面檔各貼一份） ── */
+    @font-face{font-family:"Noto Sans TC";src:url("assets/fonts/NotoSansTC-VF.ttf") format("truetype");font-weight:100 900}
+    #root *{box-sizing:border-box}
+    #root{position:absolute;inset:0;overflow:hidden;font-family:"Noto Sans TC",sans-serif;font-weight:900;color:#fff}
+    .page{position:absolute;inset:0}
+    .ground{position:absolute;inset:0}
+    .floor{position:absolute;left:0;top:1610px;width:1080px;height:310px;background:rgba(0,0,0,.18)}
+    .abs{position:absolute}
+    .big{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-weight:900;line-height:1.2;color:#ffd75e;letter-spacing:.01em}
+    .card{position:absolute;background:#fff8e6;border:9px solid #12294a;border-radius:30px;color:#12294a}
+    .chip{position:absolute;height:84px;border-radius:20px;border:6px solid #12294a;color:#fff;font-size:48px;line-height:68px;padding:0 22px;white-space:nowrap}
+    /* ── 這一幕自己的樣式 ── */
+    .s1-r{position:absolute;width:250px;height:325px}                 /* 盒子裡的收據 */
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <!-- 小圖（id 都加 s1- 前綴） -->
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <!-- 收據：放在米白卡片上，所以紙是白色 -->
+      <symbol id="s1-doc" viewBox="0 0 200 260"><path d="M10 6 H190 V236 L170 252 L150 236 L130 252 L110 236 L90 252 L70 236 L50 252 L30 236 L10 252Z" fill="#ffffff" stroke="#12294a" stroke-width="9" stroke-linejoin="round"/><rect x="34" y="40" width="132" height="18" rx="9" fill="#12294a"/><rect x="34" y="84" width="96" height="14" rx="7" fill="#b9c2cf"/><rect x="34" y="118" width="120" height="14" rx="7" fill="#b9c2cf"/><rect x="34" y="152" width="80" height="14" rx="7" fill="#b9c2cf"/></symbol>
+      <!-- 找不到的那一張：虛線的收據輪廓，裡面一個問號（問號是畫的，不是字） -->
+      <symbol id="s1-ghost" viewBox="0 0 200 260"><path d="M10 6 H190 V236 L170 252 L150 236 L130 252 L110 236 L90 252 L70 236 L50 252 L30 236 L10 252Z" fill="none" stroke="#12294a" stroke-width="9" stroke-dasharray="20 16" stroke-linejoin="round"/><path d="M72 96 Q72 58 100 58 Q130 58 130 90 Q130 112 100 124 V150" fill="none" stroke="#12294a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="186" r="10" fill="#12294a"/></symbol>
+      <symbol id="s1-no" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#d9573f" stroke="#12294a" stroke-width="8"/><path d="M33 33 L67 67 M67 33 L33 67" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/></symbol>
+      <symbol id="s1-mag" viewBox="0 0 160 160"><path d="M104 104 L148 148" stroke="#12294a" stroke-width="24" stroke-linecap="round"/><path d="M106 106 L146 146" stroke="#d9573f" stroke-width="10" stroke-linecap="round"/><circle cx="66" cy="66" r="50" fill="#eaf3f7" fill-opacity=".6" stroke="#12294a" stroke-width="10"/><circle cx="66" cy="66" r="38" fill="none" stroke="#ffd75e" stroke-width="6"/></symbol>
+    </defs></svg>
+
+    <!-- 這一幕的東西：全部包在 .page 裡，換幕時整層推走 -->
+    <div class="page" id="s1-page">
+      <div class="ground" style="background:#1d4b44"></div>
+      <div class="floor"></div>
+
+      <!-- 大字：先「收據亂塞」，講到後半句換成「找不到？」 -->
+      <div class="big" id="s1-bigA" style="top:330px;font-size:210px">收據亂塞</div>
+      <div class="big" id="s1-bigB" style="top:330px;font-size:210px;opacity:0">找不到？</div>
+
+      <!-- 第一樣：塞滿收據的盒子（第一格就有兩張） -->
+      <div class="card" id="s1-box" style="left:60px;top:640px;width:960px;height:520px;overflow:hidden" data-layout-allow-overflow>
+        <svg class="s1-r" id="s1-r1" style="left:30px;top:185px;transform:rotate(-16deg)"><use href="#s1-doc"/></svg>
+        <svg class="s1-r" id="s1-r2" style="left:270px;top:165px;transform:rotate(10deg)"><use href="#s1-doc"/></svg>
+        <svg class="s1-r" id="s1-r3" style="left:500px;top:190px;opacity:0"><use href="#s1-doc"/></svg>
+        <svg class="s1-r" id="s1-r4" style="left:690px;top:160px;opacity:0"><use href="#s1-doc"/></svg>
+        <svg class="s1-r" id="s1-r5" style="left:130px;top:5px;opacity:0"><use href="#s1-doc"/></svg>
+        <svg class="s1-r" id="s1-r6" style="left:410px;top:-8px;opacity:0"><use href="#s1-doc"/></svg>
+      </div>
+
+      <!-- 第二樣：要報帳了，卻少一張（標籤跨在卡片上緣：要讀的字不能低於 y 1248） -->
+      <div class="card" id="s1-need" style="left:60px;top:1190px;width:960px;height:280px;opacity:0" data-layout-allow-overflow>
+        <div class="chip" style="left:36px;top:-42px;background:#d9573f">要報帳了</div>
+        <svg class="abs" style="left:330px;top:30px;width:155px;height:202px"><use href="#s1-ghost"/></svg>
+        <svg class="abs" id="s1-nostamp" style="left:660px;top:52px;width:158px;height:158px;opacity:0"><use href="#s1-no"/></svg>
+      </div>
+
+      <!-- 放大鏡：在收據堆上掃來掃去 -->
+      <svg class="abs" id="s1-magw" style="left:110px;top:740px;width:320px;height:320px;opacity:0"><use href="#s1-mag"/></svg>
+    </div>
+  </div>
+  <script>
+    // ── 時間軸：這一幕從整支片的第 0 秒開始，旁白在 0.10–2.85 ──
+    const tl = gsap.timeline({ paused: true });
+    const show = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, t);
+    const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, t);
+    const drop = (sel, t, rot) => tl.fromTo(sel, { opacity: 0, y: -170, rotation: rot }, { opacity: 1, y: 0, rotation: rot, duration: 0.24, ease: "power2.out" }, t);
+
+    // 「收據總是亂塞」（0.1–1.2）：收據一張一張掉進盒子
+    drop("#s1-r3", 0.2, -7);
+    drop("#s1-r4", 0.42, 18);
+    drop("#s1-r5", 0.64, 14);
+    drop("#s1-r6", 0.86, -20);
+    // 「要報帳的時候」（1.21）：下面那張卡出現
+    show("#s1-need", 1.21);
+    // 「找不到」（2.28）：放大鏡掃過去、換大字、蓋叉叉章
+    pop("#s1-magw", 1.5);
+    tl.to("#s1-magw", { x: 470, y: 60, duration: 0.4, ease: "power2.inOut" }, 1.65);
+    tl.to("#s1-magw", { x: 220, y: 20, duration: 0.38, ease: "power2.inOut" }, 2.12);
+    tl.to("#s1-bigA", { opacity: 0, y: -22, duration: 0.14, ease: "power1.in" }, 2.14);
+    tl.fromTo("#s1-bigB", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 2.26);
+    pop("#s1-nostamp", 2.5);
+    // 痛點講完（2.83）停一下，最後 0.42 秒整頁往上推（壓在下一句的開頭上）
+    tl.to("#s1-page", { y: -1920, duration: 0.42, ease: "power2.inOut" }, 3.05);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

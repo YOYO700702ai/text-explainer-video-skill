@@ -1,0 +1,96 @@
+<template>
+  <style>
+    /* 共用樣式：字型、底色、地面、大字、墨線卡片、標籤（每個畫面檔都貼同一份） */
+    @font-face{font-family:"Noto Sans TC";src:url("assets/fonts/NotoSansTC-VF.ttf") format("truetype");font-weight:100 900}
+    #root{position:absolute;inset:0;overflow:hidden;font-family:"Noto Sans TC",sans-serif;font-weight:900;color:#fff}
+    #root *{box-sizing:border-box}
+    .page{position:absolute;inset:0}
+    .ground{position:absolute;inset:0}
+    .floor{position:absolute;left:0;top:1610px;width:1080px;height:310px;background:rgba(0,0,0,.18)}
+    .abs{position:absolute}
+    .layer{position:absolute;left:0;top:0;width:1080px;height:1500px}
+    .big{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-weight:900;color:#ffd75e;letter-spacing:.01em;line-height:1.2}
+    .big.white{color:#fff}
+    .card{position:absolute;background:#fff8e6;border:9px solid #12294a;border-radius:30px;color:#12294a}
+    .chip{position:absolute;height:110px;border-radius:20px;border:6px solid #12294a;color:#fff;font-size:64px;line-height:98px;padding:0 28px;white-space:nowrap}
+    .pill{position:absolute;height:128px;border-radius:64px;border:7px solid #12294a;background:#fff8e6;color:#12294a;font-size:64px;line-height:110px;padding:0 34px;white-space:nowrap}
+    .ctitle{position:absolute;color:#12294a;font-size:76px;line-height:92px;font-weight:900;white-space:nowrap}
+    .line{position:absolute;height:22px;border-radius:11px;background:#b9c2cf}
+    .mid{position:absolute;text-align:center}
+    .mid > *{position:relative;display:inline-block}
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <!-- 小圖：這一幕用到的圖案。id 前面都加 s3-，才不會跟別幕撞名 -->
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="s3-sym-doc" viewBox="0 0 200 260"><path d="M10 6 H190 V236 L170 252 L150 236 L130 252 L110 236 L90 252 L70 236 L50 252 L30 236 L10 252Z" fill="#fff8e6" stroke="#12294a" stroke-width="9" stroke-linejoin="round"/><rect x="34" y="40" width="132" height="18" rx="9" fill="#12294a"/><rect x="34" y="84" width="96" height="14" rx="7" fill="#b9c2cf"/><rect x="34" y="118" width="120" height="14" rx="7" fill="#b9c2cf"/><rect x="34" y="152" width="80" height="14" rx="7" fill="#b9c2cf"/></symbol>
+      <symbol id="s3-sym-ok" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#3f9b74" stroke="#12294a" stroke-width="8"/><path d="M28 52 L44 68 L73 36" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="s3-sym-cal" viewBox="0 0 200 200"><rect x="8" y="24" width="184" height="168" rx="20" fill="#fff" stroke="#12294a" stroke-width="9"/><path d="M8 72 H192" stroke="#12294a" stroke-width="9"/><rect x="12" y="28" width="176" height="42" rx="14" fill="#d9573f"/><path d="M56 8 V44 M144 8 V44" stroke="#12294a" stroke-width="12" stroke-linecap="round"/><rect x="40" y="96" width="34" height="26" rx="6" fill="#b9c2cf"/><rect x="84" y="96" width="34" height="26" rx="6" fill="#b9c2cf"/><rect x="128" y="96" width="34" height="26" rx="6" fill="#b9c2cf"/><rect x="40" y="136" width="34" height="26" rx="6" fill="#b9c2cf"/><rect x="84" y="136" width="34" height="26" rx="6" fill="#ffd75e" stroke="#12294a" stroke-width="5"/><rect x="128" y="136" width="34" height="26" rx="6" fill="#b9c2cf"/></symbol>
+    </defs></svg>
+
+    <!-- 這一幕的東西 -->
+    <div id="s3-page" class="page">
+      <div class="ground" style="background:#7d5c80"></div>
+      <div class="floor"></div>
+
+      <!-- 大字：同一個位置換一次 -->
+      <div id="s3-bigA" class="big" style="top:336px;font-size:176px">扣完就結束</div>
+      <div id="s3-bigB" class="big" style="top:336px;font-size:176px">不用再申報</div>
+
+      <!-- 上面：大張單據，紅標「已扣 20%」，蓋上勾勾章。前半段先放大 1.3 倍放在圖區正中間，下面的卡出現時才縮回這裡寫的位置 -->
+      <div id="s3-top" class="layer" style="transform-origin:540px 835px">
+        <svg id="s3-doc" class="abs" style="left:250px;top:640px;width:296px;height:385px"><use href="#s3-sym-doc"/></svg>
+        <div id="s3-chip" class="chip" style="left:452px;top:668px;background:#d9573f">已扣 20%</div>
+        <svg id="s3-ok" class="abs" style="left:452px;top:802px;width:232px;height:232px"><use href="#s3-sym-ok"/></svg>
+      </div>
+
+      <!-- 下面：講到「報稅時」才出現的卡。左邊「報稅」＋日曆，右邊「不用再申報」＋勾勾章。字放上排（Reels 安全區下緣 y 1248 以上），圖放下排 -->
+      <div id="s3-card" class="card" style="left:60px;top:1050px;width:960px;height:420px">
+        <div id="s3-left" class="abs" style="left:0;top:0;width:448px;height:402px">
+          <div class="ctitle" style="left:0;top:30px;width:448px;text-align:center">報稅</div>
+          <svg class="abs" style="left:114px;top:152px;width:220px;height:220px"><use href="#s3-sym-cal"/></svg>
+        </div>
+        <div id="s3-right" class="abs" style="left:456px;top:0;width:486px;height:402px">
+          <div class="abs" style="left:-8px;top:40px;width:8px;height:322px;border-radius:4px;background:#b9c2cf"></div>
+          <div id="s3-nofile" class="ctitle" style="left:0;top:34px;width:486px;text-align:center;font-size:68px">不用再申報</div>
+          <svg id="s3-ok2" class="abs" style="left:133px;top:152px;width:220px;height:220px"><use href="#s3-sym-ok"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // 時間軸：這一幕從整支片的第 9.28 秒開始。at(整支片的秒數) 會換算成這一幕自己的秒數
+    (function () {
+      const T0 = 9.28;
+      const at = (abs) => +(abs - T0).toFixed(3);
+      const tl = gsap.timeline({ paused: true });
+      // 三個常用動作。出現：往上滑 26px、0.28 秒。消失：0.14 秒（用 to，不用 fromTo）。彈出：從 0.6 倍放大、0.18 秒
+      const show = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, at(t));
+      const hide = (sel, t) => tl.to(sel, { opacity: 0, y: -22, duration: 0.14, ease: "power1.in" }, at(t));
+      const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, at(t));
+      // 讓位：上面那一組先放在偏中間，下面的卡要出現時，上面往上移、卡從下面推上來（兩個同時、0.35 秒）
+      // d 是先往下放多少 px；s 是上面那一組先放大幾倍（不寫就是不放大）
+      const lift = (topSel, cardSel, d, t, s) => {
+        tl.fromTo(topSel, { y: d, scale: s || 1 }, { y: 0, scale: 1, duration: 0.35, ease: "power2.inOut" }, at(t));
+        tl.fromTo(cardSel, { opacity: 0, y: d }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.inOut" }, at(t));
+      };
+
+      // 換幕：從下面推上來（單據跟著整頁一起進來）
+      tl.fromTo("#s3-page", { y: 1920 }, { y: 0, duration: 0.42, ease: "power2.inOut" }, 0);
+
+      // 句 4：這筆稅扣完就結束，報稅時不用再申報。（9.40–12.40）
+      pop("#s3-chip", 9.95);                     // 「扣完」
+      pop("#s3-ok", 10.46);                       // 「結束」
+      lift("#s3-top", "#s3-card", 215, 10.85, 1.3); // 「報稅時」：單據縮回原本大小往上讓，卡推上來（卡裡先只有「報稅」和日曆，放正中間）
+      tl.fromTo("#s3-left", { x: 247 }, { x: 0, duration: 0.3, ease: "power2.inOut" }, at(11.22)); // 「報稅」讓到左邊
+      hide("#s3-bigA", 11.36);                    // 「不用再申報」
+      show("#s3-bigB", 11.5);
+      show("#s3-right", 11.48);
+      pop("#s3-ok2", 11.62);
+
+      // 換幕：講完停 0.2 秒，整頁往上推（下一句開頭的「加入」兩個字壓在換幕上，推完剛好念到「安心記帳」）
+      tl.to("#s3-page", { y: -1920, duration: 0.42, ease: "power2.inOut" }, at(12.6));
+
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

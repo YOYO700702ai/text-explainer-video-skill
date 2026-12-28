@@ -1,0 +1,80 @@
+<template>
+  <style>
+    /* ── 共用樣式（每個畫面檔各貼一份） ── */
+    @font-face{font-family:"Noto Sans TC";src:url("assets/fonts/NotoSansTC-VF.ttf") format("truetype");font-weight:100 900}
+    #root *{box-sizing:border-box}
+    #root{position:absolute;inset:0;overflow:hidden;font-family:"Noto Sans TC",sans-serif;font-weight:900;color:#fff}
+    .page{position:absolute;inset:0}
+    .ground{position:absolute;inset:0}
+    .floor{position:absolute;left:0;top:1610px;width:1080px;height:310px;background:rgba(0,0,0,.18)}
+    .abs{position:absolute}
+    .big{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-weight:900;line-height:1.2;color:#ffd75e;letter-spacing:.01em}
+    .card{position:absolute;background:#fff8e6;border:9px solid #12294a;border-radius:30px;color:#12294a}
+    .screen{position:absolute;left:60px;width:960px;background:#1a3256;border:9px solid #12294a;border-radius:44px}
+    .screen .head{position:absolute;left:36px;top:18px;font-size:44px;line-height:60px}
+    /* ── 這一幕自己的樣式 ── */
+    .s2-shutter{position:absolute;left:416px;top:470px;width:110px;height:110px;border-radius:55px;background:#fff;border:8px solid #12294a}   /* 快門 */
+    .s2-mini{position:absolute;left:560px;top:11px;width:104px;height:160px;border-radius:20px;background:#1a3256;border:7px solid #12294a}   /* 小手機 */
+    .s2-mini i{position:absolute;left:18px;top:28px;width:54px;height:70px;background:#fff;border-radius:6px}
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <!-- 小圖（id 都加 s2- 前綴） -->
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="s2-docsym" viewBox="0 0 200 260"><path d="M10 6 H190 V236 L170 252 L150 236 L130 252 L110 236 L90 252 L70 236 L50 252 L30 236 L10 252Z" fill="#ffffff" stroke="#12294a" stroke-width="9" stroke-linejoin="round"/><rect x="34" y="40" width="132" height="18" rx="9" fill="#12294a"/><rect x="34" y="84" width="96" height="14" rx="7" fill="#b9c2cf"/><rect x="34" y="118" width="120" height="14" rx="7" fill="#b9c2cf"/><rect x="34" y="152" width="80" height="14" rx="7" fill="#b9c2cf"/></symbol>
+      <symbol id="s2-oksym" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#3f9b74" stroke="#12294a" stroke-width="8"/><path d="M28 52 L44 68 L73 36" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs></svg>
+
+    <!-- 這一幕的東西 -->
+    <div class="page" id="s2-page">
+      <div class="ground" style="background:#3f6a80"></div>
+      <div class="floor"></div>
+      <!-- 這一句講完要整組收掉（底色留給下一句），所以多包一層 -->
+      <div class="abs" id="s2-content" style="left:0;top:0;width:1080px;height:1920px" data-layout-allow-overflow>
+        <div class="big" id="s2-big" style="top:330px;font-size:210px">先拍下來</div>
+
+        <!-- 第一樣：手機的相機畫面，下面一顆快門 -->
+        <div class="screen" id="s2-cam" style="top:640px;height:610px">
+          <div class="head">相機</div>
+          <div class="s2-shutter"></div>
+        </div>
+        <!-- 收據掉進鏡頭裡 -->
+        <svg class="abs" id="s2-doc" style="left:410px;top:723px;width:260px;height:338px;opacity:0"><use href="#s2-docsym"/></svg>
+        <!-- 黃色取景角 -->
+        <svg class="abs" id="s2-corners" viewBox="0 0 330 400" style="left:375px;top:692px;width:330px;height:400px;opacity:0" fill="none" stroke="#ffd75e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 62 V7 H62"/><path d="M268 7 H323 V62"/><path d="M323 338 V393 H268"/><path d="M62 393 H7 V338"/>
+        </svg>
+        <!-- 按快門時螢幕白閃一下 -->
+        <div class="abs" id="s2-flash" style="left:69px;top:649px;width:942px;height:592px;border-radius:35px;background:#fff;opacity:0"></div>
+
+        <!-- 第二樣：拍好的結果（收據 → 存進手機 → 勾勾章；這張卡在 y 1248 以下，所以不放字） -->
+        <div class="card" id="s2-saved" style="left:60px;top:1270px;width:960px;height:200px;opacity:0">
+          <svg class="abs" style="left:150px;top:13px;width:120px;height:156px"><use href="#s2-docsym"/></svg>
+          <svg class="abs" viewBox="0 0 160 80" style="left:335px;top:51px;width:160px;height:80px"><path d="M12 40 H122 M94 12 L126 40 L94 68" fill="none" stroke="#12294a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="s2-mini"><i></i></div>
+          <svg class="abs" id="s2-ok" style="left:740px;top:24px;width:134px;height:134px;opacity:0"><use href="#s2-oksym"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // ── 時間軸：這一幕從整支片的第 3.05 秒開始，下面寫的是「這一幕裡的第幾秒」；旁白的聲音在 0.28–2.26 ──
+    const tl = gsap.timeline({ paused: true });
+    const show = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, t);
+    const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, t);
+
+    // 開頭 0.42 秒整頁從下面推進來
+    tl.fromTo("#s2-page", { y: 1920 }, { y: 0, duration: 0.42, ease: "power2.inOut" }, 0);
+    // 「拿到收據」：收據掉進鏡頭
+    tl.fromTo("#s2-doc", { opacity: 0, y: -170 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 0.4);
+    // 「先用手機」：取景角框住它
+    pop("#s2-corners", 1.05);
+    // 「拍下來」：手（hand.html）在整支片的 4.62 秒按到快門，閃一下，結果卡出現、蓋章
+    tl.to("#s2-flash", { opacity: 0.9, duration: 0.05, ease: "none" }, 1.57);
+    tl.to("#s2-flash", { opacity: 0, duration: 0.22, ease: "power1.out" }, 1.63);
+    show("#s2-saved", 1.6);
+    pop("#s2-ok", 1.74);
+    // 這一句講完，東西收掉（下一句底色一樣，不推頁）
+    tl.to("#s2-content", { opacity: 0, y: -22, duration: 0.14, ease: "power1.in" }, 2.43);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

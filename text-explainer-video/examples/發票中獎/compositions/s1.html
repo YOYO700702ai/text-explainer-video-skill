@@ -1,0 +1,92 @@
+<template>
+  <style>
+    /* 共用樣式：字型、底色、地面、大字、墨線卡片、標籤（每個畫面檔都貼同一份） */
+    @font-face{font-family:"Noto Sans TC";src:url("assets/fonts/NotoSansTC-VF.ttf") format("truetype");font-weight:100 900}
+    #root{position:absolute;inset:0;overflow:hidden;font-family:"Noto Sans TC",sans-serif;font-weight:900;color:#fff}
+    #root *{box-sizing:border-box}
+    .page{position:absolute;inset:0}
+    .ground{position:absolute;inset:0}
+    .floor{position:absolute;left:0;top:1610px;width:1080px;height:310px;background:rgba(0,0,0,.18)}
+    .abs{position:absolute}
+    .layer{position:absolute;left:0;top:0;width:1080px;height:1500px}
+    .big{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-weight:900;color:#ffd75e;letter-spacing:.01em;line-height:1.2}
+    .big.white{color:#fff}
+    .card{position:absolute;background:#fff8e6;border:9px solid #12294a;border-radius:30px;color:#12294a}
+    .chip{position:absolute;height:110px;border-radius:20px;border:6px solid #12294a;color:#fff;font-size:64px;line-height:98px;padding:0 28px;white-space:nowrap}
+    .pill{position:absolute;height:128px;border-radius:64px;border:7px solid #12294a;background:#fff8e6;color:#12294a;font-size:64px;line-height:110px;padding:0 34px;white-space:nowrap}
+    .ctitle{position:absolute;color:#12294a;font-size:76px;line-height:92px;font-weight:900;white-space:nowrap}
+    .line{position:absolute;height:22px;border-radius:11px;background:#b9c2cf}
+    .mid{position:absolute;text-align:center}
+    .mid > *{position:relative;display:inline-block}
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <!-- 小圖：這一幕用到的圖案。id 前面都加 s1-，才不會跟別幕撞名 -->
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="s1-sym-doc" viewBox="0 0 200 260"><path d="M10 6 H190 V236 L170 252 L150 236 L130 252 L110 236 L90 252 L70 236 L50 252 L30 236 L10 252Z" fill="#fff" stroke="#12294a" stroke-width="9" stroke-linejoin="round"/><rect x="34" y="40" width="132" height="18" rx="9" fill="#12294a"/><rect x="34" y="84" width="96" height="14" rx="7" fill="#b9c2cf"/><rect x="34" y="118" width="120" height="14" rx="7" fill="#b9c2cf"/><rect x="34" y="152" width="80" height="14" rx="7" fill="#b9c2cf"/></symbol>
+      <symbol id="s1-sym-coin" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#ffd75e" stroke="#12294a" stroke-width="9"/><circle cx="60" cy="60" r="34" fill="none" stroke="#d3a24a" stroke-width="7"/><path d="M60 36 V84 M48 46 H68 Q76 46 76 54 Q76 61 68 61 H52 Q44 61 44 68 Q44 75 52 75 H74" fill="none" stroke="#12294a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="s1-sym-q" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#d9573f" stroke="#12294a" stroke-width="8"/><path d="M36 40 Q36 26 50 26 Q64 26 64 39 Q64 48 50 53 V60" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="76" r="7" fill="#fff"/></symbol>
+    </defs></svg>
+
+    <!-- 這一幕的東西：整頁包在 .page 裡，換幕時整頁一起往上推 -->
+    <div id="s1-page" class="page">
+      <div class="ground" style="background:#1d4b44"></div>
+      <div class="floor"></div>
+
+      <!-- 大字：第 0 格就在 -->
+      <div id="s1-big" class="big" style="top:346px;font-size:156px">中獎要繳稅？</div>
+
+      <!-- 上卡：發票＋「中獎！」＋三枚錢幣。卡片和發票第 0 格就在（發票先在卡片正中間） -->
+      <div id="s1-top" class="layer">
+        <div class="card" style="left:60px;top:640px;width:960px;height:440px"></div>
+        <div id="s1-docwrap" class="abs" style="left:110px;top:676px;width:280px;height:364px">
+          <svg class="abs" style="left:0;top:0;width:280px;height:364px;transform:rotate(-5deg)"><use href="#s1-sym-doc"/></svg>
+        </div>
+        <div id="s1-chip" class="chip" style="left:286px;top:652px;background:#d9573f">中獎！</div>
+        <svg id="s1-c1" class="abs" style="left:520px;top:852px;width:180px;height:180px"><use href="#s1-sym-coin"/></svg>
+        <svg id="s1-c3" class="abs" style="left:770px;top:852px;width:180px;height:180px"><use href="#s1-sym-coin"/></svg>
+        <svg id="s1-c2" class="abs" style="left:645px;top:700px;width:180px;height:180px"><use href="#s1-sym-coin"/></svg>
+      </div>
+
+      <!-- 下卡：講到「獎金要繳稅嗎」才出現。左邊「獎金」和一排錢幣，右邊問號章 -->
+      <div id="s1-card2" class="card" style="left:60px;top:1110px;width:960px;height:340px">
+        <div class="ctitle" style="left:56px;top:22px">獎金</div>
+        <svg class="abs" style="left:50px;top:150px;width:150px;height:150px"><use href="#s1-sym-coin"/></svg>
+        <svg class="abs" style="left:212px;top:150px;width:150px;height:150px"><use href="#s1-sym-coin"/></svg>
+        <svg class="abs" style="left:374px;top:150px;width:150px;height:150px"><use href="#s1-sym-coin"/></svg>
+      </div>
+      <svg id="s1-q" class="abs" style="left:690px;top:1155px;width:250px;height:250px"><use href="#s1-sym-q"/></svg>
+    </div>
+  </div>
+  <script>
+    // 時間軸：這一幕從整支片的第 0 秒開始。at(整支片的秒數) 會換算成這一幕自己的秒數
+    (function () {
+      const T0 = 0;
+      const at = (abs) => +(abs - T0).toFixed(3);
+      const tl = gsap.timeline({ paused: true });
+      // 三個常用動作。出現：往上滑 26px、0.28 秒。消失：0.14 秒（用 to，不用 fromTo）。彈出：從 0.6 倍放大、0.18 秒
+      const show = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, at(t));
+      const hide = (sel, t) => tl.to(sel, { opacity: 0, y: -22, duration: 0.14, ease: "power1.in" }, at(t));
+      const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, at(t));
+      // 讓位：上面那一組先放在偏中間，下面的卡要出現時，上面往上移、卡從下面推上來（兩個同時、0.35 秒）
+      // d 是先往下放多少 px；s 是上面那一組先放大幾倍（不寫就是不放大）
+      const lift = (topSel, cardSel, d, t, s) => {
+        tl.fromTo(topSel, { y: d, scale: s || 1 }, { y: 0, scale: 1, duration: 0.35, ease: "power2.inOut" }, at(t));
+        tl.fromTo(cardSel, { opacity: 0, y: d }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.inOut" }, at(t));
+      };
+
+      // 句 1：發票中獎了，獎金要繳稅嗎？（0.10–2.58）
+      tl.fromTo("#s1-docwrap", { x: 290 }, { x: 0, duration: 0.32, ease: "power2.inOut" }, at(0.26)); // 發票讓到左邊
+      pop("#s1-chip", 0.56);                 // 「中獎」
+      pop("#s1-c1", 0.64);                   // 錢幣一枚一枚彈出來
+      pop("#s1-c2", 0.76);
+      pop("#s1-c3", 0.88);
+      lift("#s1-top", "#s1-card2", 150, 1.2); // 「獎金」：上卡往上讓，下卡推上來
+      pop("#s1-q", 2.0);                    // 「繳稅」：問號章
+
+      // 換幕：講完停 0.2 秒，整頁往上推（下一幕同時從下面推上來；下一句旁白在推到一半時就開始講）
+      tl.to("#s1-page", { y: -1920, duration: 0.42, ease: "power2.inOut" }, at(2.78));
+
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

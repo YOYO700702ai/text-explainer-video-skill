@@ -1,0 +1,88 @@
+<template>
+  <style>
+    /* ── 共用樣式（每個畫面檔各貼一份） ── */
+    @font-face{font-family:"Noto Sans TC";src:url("assets/fonts/NotoSansTC-VF.ttf") format("truetype");font-weight:100 900}
+    #root *{box-sizing:border-box}
+    #root{position:absolute;inset:0;overflow:hidden;font-family:"Noto Sans TC",sans-serif;font-weight:900;color:#fff}
+    .page{position:absolute;inset:0}
+    .ground{position:absolute;inset:0}
+    .floor{position:absolute;left:0;top:1610px;width:1080px;height:310px;background:rgba(0,0,0,.18)}
+    .abs{position:absolute}
+    .big{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-weight:900;line-height:1.2;color:#ffd75e;letter-spacing:.01em}
+    .card{position:absolute;background:#fff8e6;border:9px solid #12294a;border-radius:30px;color:#12294a}
+    /* ── 這一幕自己的樣式 ── */
+    .s3-day{position:absolute;top:640px;width:168px;height:168px;border-radius:34px;background:rgba(255,255,255,.18);border:9px solid rgba(255,255,255,.5);font-size:100px;line-height:150px;text-align:center}   /* 星期格 */
+    .s3-day i{position:absolute;inset:-9px;border-radius:34px;background:#ffd75e;border:9px solid #12294a;color:#12294a;font-style:normal;line-height:150px;opacity:0}   /* 亮起來的那一格 */
+    .s3-rc{position:absolute;top:24px;width:190px;height:247px}      /* 要分類的收據 */
+    .s3-fd{position:absolute;top:320px;width:280px;height:210px}     /* 資料夾 */
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <!-- 小圖（id 都加 s3- 前綴；收據上面那條和資料夾的顏色跟著 color 走） -->
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="s3-docsym" viewBox="0 0 200 260"><path d="M10 6 H190 V236 L170 252 L150 236 L130 252 L110 236 L90 252 L70 236 L50 252 L30 236 L10 252Z" fill="#ffffff" stroke="#12294a" stroke-width="9" stroke-linejoin="round"/><rect x="30" y="34" width="140" height="34" rx="12" fill="currentColor" stroke="#12294a" stroke-width="6"/><rect x="34" y="96" width="96" height="14" rx="7" fill="#b9c2cf"/><rect x="34" y="130" width="120" height="14" rx="7" fill="#b9c2cf"/><rect x="34" y="164" width="80" height="14" rx="7" fill="#b9c2cf"/></symbol>
+      <symbol id="s3-foldersym" viewBox="0 0 200 150"><path d="M10 28 Q10 12 26 12 H78 L96 32 H174 Q190 32 190 48 V124 Q190 140 174 140 H26 Q10 140 10 124Z" fill="currentColor" stroke="#12294a" stroke-width="9" stroke-linejoin="round"/><path d="M10 58 H190" stroke="#12294a" stroke-width="7"/></symbol>
+      <symbol id="s3-oksym" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#3f9b74" stroke="#12294a" stroke-width="8"/><path d="M28 52 L44 68 L73 36" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs></svg>
+
+    <!-- 這一幕的東西 -->
+    <div class="page" id="s3-page">
+      <div class="ground" style="background:#3f6a80"></div>
+      <div class="floor"></div>
+
+      <!-- 大字：先「禮拜五」，講到後半句換成「5 分鐘」 -->
+      <div class="big" id="s3-bigA" style="top:312px;font-size:260px;opacity:0">禮拜五</div>
+      <div class="big" id="s3-bigB" style="top:312px;font-size:260px;opacity:0">5 分鐘</div>
+
+      <!-- 第一樣：一到五的星期格，黃框一格一格跳到五 -->
+      <div class="s3-day" style="left:60px"><b id="s3-d1">一</b><i id="s3-on1">一</i></div>
+      <div class="s3-day" style="left:258px"><b id="s3-d2">二</b><i id="s3-on2">二</i></div>
+      <div class="s3-day" style="left:456px"><b id="s3-d3">三</b><i id="s3-on3">三</i></div>
+      <div class="s3-day" style="left:654px"><b id="s3-d4">四</b><i id="s3-on4">四</i></div>
+      <div class="s3-day" style="left:852px"><b id="s3-d5">五</b><i id="s3-on5">五</i></div>
+
+      <!-- 第二樣：三張收據分進同顏色的資料夾（資料夾寫在收據後面，才會蓋住收據的下半張） -->
+      <div class="card" id="s3-card" style="left:60px;top:850px;width:960px;height:600px;opacity:0">
+        <svg class="s3-rc" id="s3-ra" style="left:76px;color:#d9573f"><use href="#s3-docsym"/></svg>
+        <svg class="s3-rc" id="s3-rb" style="left:376px;color:#3f9b74"><use href="#s3-docsym"/></svg>
+        <svg class="s3-rc" id="s3-rcc" style="left:676px;color:#f0c95a"><use href="#s3-docsym"/></svg>
+        <svg class="s3-fd" style="left:31px;color:#f0c95a"><use href="#s3-foldersym"/></svg>
+        <svg class="s3-fd" style="left:331px;color:#d9573f"><use href="#s3-foldersym"/></svg>
+        <svg class="s3-fd" style="left:631px;color:#3f9b74"><use href="#s3-foldersym"/></svg>
+      </div>
+      <!-- 分完，在卡片空出來的上半蓋一個勾勾章 -->
+      <svg class="abs" id="s3-ok" style="left:450px;top:874px;width:180px;height:180px;opacity:0"><use href="#s3-oksym"/></svg>
+    </div>
+  </div>
+  <script>
+    // ── 時間軸：這一幕從整支片的第 5.62 秒開始（底色跟上一句一樣，不推頁）；旁白的聲音從這一幕開始前 0.09 秒講到 2.38 ──
+    const tl = gsap.timeline({ paused: true });
+    const show = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, t);
+    const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, t);
+    // 收據滑進資料夾，露出上半張
+    const file = (sel, dx, t) => tl.to(sel, { x: dx, y: 172, scale: 0.8, duration: 0.26, ease: "power2.inOut" }, t);
+
+    show("#s3-bigA", 0.02);
+    show("#s3-card", 0.08);
+    // 「每個禮拜五」：黃框從一跳到五，停在五（亮起來的時候把底下的白字藏掉，不然檢查會報對比不夠）
+    const days = [0.1, 0.22, 0.34, 0.46, 0.58];
+    days.forEach((t, i) => {
+      tl.set("#s3-on" + (i + 1), { opacity: 1 }, t);
+      tl.set("#s3-d" + (i + 1), { opacity: 0 }, t);
+      if (i < 4) {
+        tl.set("#s3-on" + (i + 1), { opacity: 0 }, days[i + 1]);
+        tl.set("#s3-d" + (i + 1), { opacity: 1 }, days[i + 1]);
+      }
+    });
+    // 「花五分鐘」：換大字
+    tl.to("#s3-bigA", { opacity: 0, y: -22, duration: 0.14, ease: "power1.in" }, 0.8);
+    tl.fromTo("#s3-bigB", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.92);
+    // 「分好類」：三張收據各進各的資料夾，蓋章（提早一點開始，章才來得及看）
+    file("#s3-ra", 300, 1.43);
+    file("#s3-rb", 300, 1.58);
+    file("#s3-rcc", -600, 1.73);
+    pop("#s3-ok", 1.93);
+    // 最後 0.42 秒整頁往上推（壓在下一句的開頭上）
+    tl.to("#s3-page", { y: -1920, duration: 0.42, ease: "power2.inOut" }, 2.43);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

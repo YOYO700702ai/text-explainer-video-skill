@@ -1,0 +1,75 @@
+<template>
+  <style>
+    /* ── 共用樣式（每個畫面檔各貼一份） ── */
+    @font-face{font-family:"Noto Sans TC";src:url("assets/fonts/NotoSansTC-VF.ttf") format("truetype");font-weight:100 900}
+    #root *{box-sizing:border-box}
+    #root{position:absolute;inset:0;overflow:hidden;font-family:"Noto Sans TC",sans-serif;font-weight:900;color:#fff}
+    .page{position:absolute;inset:0}
+    .ground{position:absolute;inset:0}
+    .floor{position:absolute;left:0;top:1610px;width:1080px;height:310px;background:rgba(0,0,0,.18)}
+    .abs{position:absolute}
+    .big{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-weight:900;line-height:1.2;color:#ffd75e;letter-spacing:.01em}
+    .card{position:absolute;background:#fff8e6;border:9px solid #12294a;border-radius:30px;color:#12294a}
+    .bar{position:absolute;border:6px solid #12294a;border-bottom:none;border-radius:10px 10px 0 0;transform-origin:50% 100%}
+    /* ── 這一幕自己的樣式 ── */
+    .s5-avatar{position:absolute;left:50px;top:66px;width:280px;height:280px;border-radius:140px;border:7px solid #12294a;background:#2f7d5b;color:#fff;font-size:150px;line-height:262px;text-align:center}
+    .s5-name{position:absolute;left:380px;top:66px;font-size:96px;line-height:116px;white-space:nowrap}
+    .s5-btn{position:absolute;left:380px;top:210px;height:130px;border-radius:34px;border:7px solid #12294a;color:#fff;font-size:72px;line-height:112px;text-align:center;white-space:nowrap}
+    .s5-row{position:absolute;left:0;top:1094px;width:1080px;height:140px;text-align:center}
+    .s5-cta{display:inline-block;height:140px;border-radius:36px;border:7px solid #12294a;background:#ffd75e;color:#12294a;font-size:68px;line-height:122px;padding:0 40px;white-space:nowrap}
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <!-- 小圖（id 都加 s5- 前綴） -->
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="s5-oksym" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#3f9b74" stroke="#12294a" stroke-width="8"/><path d="M28 52 L44 68 L73 36" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="s5-coinsym" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#ffd75e" stroke="#12294a" stroke-width="9"/><circle cx="60" cy="60" r="34" fill="none" stroke="#d3a24a" stroke-width="7"/><path d="M60 36 V84 M48 46 H68 Q76 46 76 54 Q76 61 68 61 H52 Q44 61 44 68 Q44 75 52 75 H74" fill="none" stroke="#12294a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="s5-docsym" viewBox="0 0 200 260"><path d="M10 6 H190 V236 L170 252 L150 236 L130 252 L110 236 L90 252 L70 236 L50 252 L30 236 L10 252Z" fill="#ffffff" stroke="#12294a" stroke-width="9" stroke-linejoin="round"/><rect x="34" y="40" width="132" height="18" rx="9" fill="#12294a"/><rect x="34" y="84" width="96" height="14" rx="7" fill="#b9c2cf"/><rect x="34" y="118" width="120" height="14" rx="7" fill="#b9c2cf"/><rect x="34" y="152" width="80" height="14" rx="7" fill="#b9c2cf"/></symbol>
+    </defs></svg>
+
+    <!-- 這一幕的東西 -->
+    <div class="page" id="s5-page">
+      <div class="ground" style="background:#2f6b5e"></div>
+      <div class="floor"></div>
+
+      <!-- 大字：品牌名 -->
+      <div class="big" id="s5-big" style="top:330px;font-size:210px">安心記帳</div>
+
+      <!-- 第一樣：品牌的帳號卡（頭像、名字、加入按鈕） -->
+      <div class="card" id="s5-card" style="left:60px;top:640px;width:960px;height:430px">
+        <div class="s5-avatar">安</div>
+        <div class="s5-name">安心記帳</div>
+        <div class="s5-btn" id="s5-join" style="width:320px;background:#d9573f">加入</div>
+        <div class="s5-btn" id="s5-joined" style="width:400px;background:#2f7d5b;opacity:0">已加入</div>
+        <svg class="abs" id="s5-ok" style="left:798px;top:210px;width:130px;height:130px;opacity:0"><use href="#s5-oksym"/></svg>
+      </div>
+
+      <!-- 第二樣：下面一句行動（要讀的字都放在 y 1248 以上） -->
+      <div class="s5-row"><div class="s5-cta" id="s5-cta" style="opacity:0">看更多理財小知識</div></div>
+
+      <!-- 第三樣：小知識的內容（錢幣、長條圖、收據）。這張卡在 y 1248 以下，所以不放字；右邊留給手 -->
+      <div class="card" id="s5-tips" style="left:60px;top:1256px;width:960px;height:214px">
+        <svg class="abs" style="left:61px;top:18px;width:160px;height:160px"><use href="#s5-coinsym"/></svg>
+        <div class="bar" style="left:318px;top:106px;width:44px;height:70px;background:#3f9b74"></div>
+        <div class="bar" style="left:374px;top:66px;width:44px;height:110px;background:#f0c95a"></div>
+        <div class="bar" style="left:430px;top:26px;width:44px;height:150px;background:#d9573f"></div>
+        <div class="abs" style="left:306px;top:174px;width:180px;height:8px;border-radius:4px;background:#12294a"></div>
+        <svg class="abs" style="left:579px;top:17px;width:124px;height:161px"><use href="#s5-docsym"/></svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    // ── 時間軸：這一幕從整支片的第 10.62 秒開始；旁白的聲音在這一幕的 0.12–2.99，之後停到片尾 ──
+    const tl = gsap.timeline({ paused: true });
+    const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, t);
+
+    // 開頭 0.42 秒整頁從下面推進來
+    tl.fromTo("#s5-page", { y: 1920 }, { y: 0, duration: 0.42, ease: "power2.inOut" }, 0);
+    // 「加入」：手（hand.html）在整支片的 11.45 秒按到按鈕（頁面推進來以後先讓人看到紅色的「加入」0.4 秒），按鈕變成「已加入」、蓋章
+    tl.set("#s5-join", { opacity: 0 }, 0.83);
+    tl.set("#s5-joined", { opacity: 1 }, 0.83);
+    pop("#s5-ok", 0.89);
+    // 「看更多理財小知識」：黃色長條彈出來，手再指過去
+    pop("#s5-cta", 1.55);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

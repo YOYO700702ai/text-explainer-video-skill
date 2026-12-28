@@ -1,0 +1,101 @@
+<template>
+  <style>
+    /* ── 共用樣式（每個畫面檔各貼一份） ── */
+    @font-face{font-family:"Noto Sans TC";src:url("assets/fonts/NotoSansTC-VF.ttf") format("truetype");font-weight:100 900}
+    #root *{box-sizing:border-box}
+    #root{position:absolute;inset:0;overflow:hidden;font-family:"Noto Sans TC",sans-serif;font-weight:900;color:#fff}
+    .page{position:absolute;inset:0}
+    .ground{position:absolute;inset:0}
+    .floor{position:absolute;left:0;top:1610px;width:1080px;height:310px;background:rgba(0,0,0,.18)}
+    .abs{position:absolute}
+    .big{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-weight:900;line-height:1.2;color:#ffd75e;letter-spacing:.01em}
+    .card{position:absolute;background:#fff8e6;border:9px solid #12294a;border-radius:30px;color:#12294a}
+    .chip{position:absolute;height:84px;border-radius:20px;border:6px solid #12294a;color:#fff;font-size:48px;line-height:68px;padding:0 22px;white-space:nowrap}
+    /* ── 這一幕自己的樣式 ── */
+    .s4-p{position:absolute;top:0;width:120px;height:156px}          /* 資料夾裡露出來的收據 */
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <!-- 小圖（id 都加 s4- 前綴） -->
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="s4-docsym" viewBox="0 0 200 260"><path d="M10 6 H190 V236 L170 252 L150 236 L130 252 L110 236 L90 252 L70 236 L50 252 L30 236 L10 252Z" fill="#ffffff" stroke="#12294a" stroke-width="9" stroke-linejoin="round"/><rect x="34" y="40" width="132" height="18" rx="9" fill="#12294a"/><rect x="34" y="84" width="96" height="14" rx="7" fill="#b9c2cf"/><rect x="34" y="118" width="120" height="14" rx="7" fill="#b9c2cf"/></symbol>
+      <symbol id="s4-foldersym" viewBox="0 0 200 150"><path d="M10 28 Q10 12 26 12 H78 L96 32 H174 Q190 32 190 48 V124 Q190 140 174 140 H26 Q10 140 10 124Z" fill="#f0c95a" stroke="#12294a" stroke-width="9" stroke-linejoin="round"/><path d="M10 58 H190" stroke="#12294a" stroke-width="7"/></symbol>
+      <symbol id="s4-calsym" viewBox="0 0 200 200"><rect x="8" y="24" width="184" height="168" rx="20" fill="#ffffff" stroke="#12294a" stroke-width="9"/><path d="M8 72 H192" stroke="#12294a" stroke-width="9"/><rect x="12" y="28" width="176" height="42" rx="14" fill="#d9573f"/><path d="M56 8 V44 M144 8 V44" stroke="#12294a" stroke-width="12" stroke-linecap="round"/></symbol>
+      <symbol id="s4-oksym" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#3f9b74" stroke="#12294a" stroke-width="8"/><path d="M28 52 L44 68 L73 36" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <!-- 自己畫的：會計師（西裝、領帶、眼鏡的半身像） -->
+      <symbol id="s4-personsym" viewBox="0 0 360 400">
+        <path d="M30 396 Q30 250 180 250 Q330 250 330 396Z" fill="#4b699c" stroke="#12294a" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M126 258 L180 336 L234 258 Q180 238 126 258Z" fill="#ffffff" stroke="#12294a" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M180 270 L160 302 L180 384 L200 302Z" fill="#d9573f" stroke="#12294a" stroke-width="7" stroke-linejoin="round"/>
+        <circle cx="180" cy="140" r="96" fill="#f1c5a3" stroke="#12294a" stroke-width="9"/>
+        <path d="M86 132 Q82 38 180 38 Q278 38 274 132 Q232 86 180 86 Q128 86 86 132Z" fill="#12294a"/>
+        <circle cx="144" cy="152" r="27" fill="#fff8e6" stroke="#12294a" stroke-width="8"/><circle cx="216" cy="152" r="27" fill="#fff8e6" stroke="#12294a" stroke-width="8"/><path d="M171 152 H189" stroke="#12294a" stroke-width="8"/>
+        <circle cx="144" cy="154" r="6" fill="#12294a"/><circle cx="216" cy="154" r="6" fill="#12294a"/>
+        <path d="M156 198 Q180 216 204 198" fill="none" stroke="#12294a" stroke-width="7" stroke-linecap="round"/>
+      </symbol>
+      <!-- 自己畫的：計算機 -->
+      <symbol id="s4-calcsym" viewBox="0 0 140 180">
+        <rect x="6" y="6" width="128" height="168" rx="16" fill="#ffffff" stroke="#12294a" stroke-width="9"/>
+        <rect x="24" y="24" width="92" height="38" rx="8" fill="#3f9b74" stroke="#12294a" stroke-width="6"/>
+        <g fill="#b9c2cf"><rect x="24" y="78" width="24" height="22" rx="5"/><rect x="58" y="78" width="24" height="22" rx="5"/><rect x="92" y="78" width="24" height="22" rx="5"/><rect x="24" y="108" width="24" height="22" rx="5"/><rect x="58" y="108" width="24" height="22" rx="5"/><rect x="92" y="108" width="24" height="22" rx="5"/><rect x="24" y="138" width="24" height="22" rx="5"/><rect x="58" y="138" width="24" height="22" rx="5"/></g>
+        <rect x="92" y="138" width="24" height="22" rx="5" fill="#d9573f"/>
+      </symbol>
+    </defs></svg>
+
+    <!-- 這一幕的東西 -->
+    <div class="page" id="s4-page">
+      <div class="ground" style="background:#7d5c80"></div>
+      <div class="floor"></div>
+
+      <!-- 大字：先「月底」，講到後半句換成「一次整包」 -->
+      <div class="big" id="s4-bigA" style="top:312px;font-size:260px">月底</div>
+      <div class="big" id="s4-bigB" style="top:330px;font-size:210px;opacity:0">一次整包</div>
+
+      <!-- 第一樣：上面這張卡，左邊日曆、右邊這個月的收據 -->
+      <div class="card" id="s4-top" style="left:60px;top:640px;width:960px;height:330px"></div>
+      <div class="abs" id="s4-cal" style="left:120px;top:662px;width:286px;height:286px;opacity:0">
+        <svg class="abs" style="left:0;top:0;width:286px;height:286px"><use href="#s4-calsym"/></svg>
+        <div class="abs" style="left:0;top:110px;width:286px;text-align:center;font-size:88px;line-height:150px;color:#12294a">月底</div>
+      </div>
+
+      <!-- 第二樣：下面這張卡是會計師（人和計算機放在卡片裡，超出卡片下緣的地方會被裁掉） -->
+      <div class="card" id="s4-desk" style="left:60px;top:1000px;width:960px;height:470px;overflow:hidden" data-layout-allow-overflow>
+        <svg class="abs" id="s4-acc" style="left:28px;top:14px;width:400px;height:444px"><use href="#s4-personsym"/></svg>
+        <svg class="abs" style="left:398px;top:282px;width:124px;height:160px"><use href="#s4-calcsym"/></svg>
+      </div>
+      <div class="chip" id="s4-acc-chip" style="left:520px;top:1030px;background:#c9722a;opacity:0">會計師</div>
+
+      <!-- 第三樣：一整包（資料夾加三張收據），手把它從上面那張卡拖到會計師旁邊 -->
+      <div class="abs" id="s4-pack" style="left:600px;top:670px;width:330px;height:290px" data-layout-allow-overflow>
+        <div class="abs" id="s4-papers" style="left:0;top:0;width:330px;height:156px">
+          <svg class="s4-p" style="left:36px;transform:rotate(-8deg)"><use href="#s4-docsym"/></svg>
+          <svg class="s4-p" style="left:106px;transform:rotate(3deg)"><use href="#s4-docsym"/></svg>
+          <svg class="s4-p" style="left:176px;transform:rotate(10deg)"><use href="#s4-docsym"/></svg>
+        </div>
+        <svg class="abs" style="left:5px;top:50px;width:320px;height:240px"><use href="#s4-foldersym"/></svg>
+      </div>
+      <svg class="abs" id="s4-ok" style="left:850px;top:1120px;width:130px;height:130px;opacity:0"><use href="#s4-oksym"/></svg>
+    </div>
+  </div>
+  <script>
+    // ── 時間軸：這一幕從整支片的第 8.05 秒開始；旁白的聲音在這一幕的 0.19–2.47 ──
+    const tl = gsap.timeline({ paused: true });
+    const show = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, t);
+    const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, t);
+
+    // 開頭 0.42 秒整頁從下面推進來
+    tl.fromTo("#s4-page", { y: 1920 }, { y: 0, duration: 0.42, ease: "power2.inOut" }, 0);
+    // 「月底」：日曆彈出來
+    pop("#s4-cal", 0.4);
+    // 「一次整包」：換大字，收據縮進資料夾
+    tl.to("#s4-bigA", { opacity: 0, y: -22, duration: 0.14, ease: "power1.in" }, 0.95);
+    show("#s4-bigB", 1.07);
+    tl.to("#s4-papers", { y: 70, duration: 0.25, ease: "power2.inOut" }, 1.0);
+    // 「交給會計師」：手（hand.html）在整支片的 9.60–10.05 拖著這一包往下，這裡同一段時間一起動
+    tl.to("#s4-pack", { y: 500, duration: 0.45, ease: "power2.inOut" }, 1.55);
+    pop("#s4-acc-chip", 1.7);
+    pop("#s4-ok", 2.02);
+    // 最後 0.42 秒整頁往上推（壓在下一句的開頭上）
+    tl.to("#s4-page", { y: -1920, duration: 0.42, ease: "power2.inOut" }, 2.57);
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

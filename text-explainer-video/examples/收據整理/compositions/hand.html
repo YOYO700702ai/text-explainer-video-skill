@@ -1,0 +1,46 @@
+<template>
+  <style>
+    /* ── 共用樣式：手自己一個檔，疊在最上層 ── */
+    #root{position:absolute;inset:0;overflow:hidden}
+    .hand{position:absolute;left:0;top:0;width:10px;height:10px;overflow:visible;transform-origin:0 0}
+  </style>
+  <div id="root" data-composition-id="hand" data-width="1080" data-height="1920">
+    <!-- 小圖：那隻手。食指指尖就是原點，移到 (x, y) 就是指著 (x, y) -->
+    <svg class="hand" id="hand-svg" data-layout-ignore><g transform="rotate(-36)" stroke="#12294a" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-62 420 L-84 1500 L112 1500 L88 420Z" fill="#dd7a63"/><path d="M42 500 L56 1500 L112 1500 L88 420Z" fill="#c5644f" stroke="none"/>
+      <rect x="-80" y="392" width="186" height="74" rx="32" fill="#eb8d74"/>
+      <path d="M-48 396 L-52 330 C-92 300 -112 252 -98 222 C-88 198 -58 206 -36 236 L-32 22 C-32 -10 32 -10 32 22 L32 158 L118 186 C126 250 118 312 84 396Z" fill="#f1c5a3"/>
+      <rect x="30" y="132" width="50" height="104" rx="25" fill="#f1c5a3"/><rect x="74" y="146" width="46" height="96" rx="23" fill="#f1c5a3"/><rect x="112" y="164" width="38" height="82" rx="19" fill="#f1c5a3"/>
+      <path d="M-36 236 C-26 262 -14 278 6 286" fill="none"/><rect x="-16" y="4" width="32" height="36" rx="14" fill="#fbe3d2" stroke-width="5"/></g></svg>
+  </div>
+  <script>
+    // ── 時間軸：這裡寫的都是「整支片的第幾秒」 ──
+    const tl = gsap.timeline({ paused: true });
+    const H = "#hand-svg";
+    const OUT = { x: 1300, y: 2100 };   // 沒用到的時候停在畫面外的右下方
+    const move = (x, y, t, d = 0.35) => tl.to(H, { x, y, duration: d, ease: "power2.inOut" }, t);
+    // 點一下：先停在目標上方 36px，0.08 秒壓到目標，再 0.16 秒抬回去
+    const press = (x, y, t) => {
+      tl.to(H, { x, y, duration: 0.08, ease: "power1.in" }, t);
+      tl.to(H, { x, y: y - 36, duration: 0.16, ease: "power1.out" }, t + 0.08);
+    };
+    tl.set(H, OUT, 0);
+
+    // 第二句「拍下來」：按相機的快門（540, 1174），第 4.62 秒壓到
+    move(540, 1174 - 36, 4.18);
+    press(540, 1174, 4.54);
+    move(OUT.x, OUT.y, 4.85, 0.4);
+    // 第四句「交給會計師」：按住那一包（765, 850），往下拖到會計師旁邊（765, 1350）
+    move(765, 850 - 36, 9.15);
+    tl.to(H, { x: 765, y: 850, duration: 0.08, ease: "power1.in" }, 9.52);
+    tl.to(H, { x: 765, y: 1350, duration: 0.45, ease: "power2.inOut" }, 9.6);
+    tl.to(H, { x: 765, y: 1350 - 36, duration: 0.16, ease: "power1.out" }, 10.05);
+    move(OUT.x, OUT.y, 10.23);
+    // 第五句：點「加入」（609, 924），第 11.45 秒壓到；退到下面等，長條彈出來以後指著它的右邊
+    move(609, 924 - 36, 11.0);
+    press(609, 924, 11.37);
+    move(930, 1580, 11.68);
+    move(872, 1196, 12.3);
+    window.__timelines["hand"] = tl;
+  </script>
+</template>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #12294a; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15.1" data-width="1080" data-height="1920">
+      <!-- 畫面：一句旁白一個檔。換底色的相鄰兩幕重疊 0.42 秒（舊的往上推出去、新的從下面推進來），換幕壓在前一句的尾巴和下一句的開頭上 -->
+      <div id="s1" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0" data-duration="3.47" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s2" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="3.05" data-duration="2.57" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="s3" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="5.62" data-duration="2.85" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="s4" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="8.05" data-duration="2.99" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="s5" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="10.62" data-duration="4.48" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <!-- 手：整支只有一隻，長度跟整支片一樣，在最上層 -->
+      <div id="hand" data-composition-id="hand" data-composition-src="compositions/hand.html" data-start="0" data-duration="15.1" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+
+      <!-- 旁白（每秒大約 5 個字）：第一句從 0.1 秒開始；痛點那句講完到下一句開口留 0.5 秒；其他句子之間留 0.2 秒左右。
+           有幾個檔開頭有一小段沒聲音，算停頓時要扣掉（第五句用 data-media-start 裁掉 0.2 秒）。每一句原檔大小聲不一樣，所以 data-volume 各自調過 -->
+      <audio id="vo1" class="clip" src="assets/vo/01.wav" data-start="0.1" data-duration="2.75" data-track-index="4" data-volume="0.69"></audio>
+      <audio id="vo2" class="clip" src="assets/vo/02.wav" data-start="3.06" data-duration="2.28" data-track-index="4" data-volume="0.93"></audio>
+      <audio id="vo3" class="clip" src="assets/vo/03.wav" data-start="5.53" data-duration="2.7" data-track-index="4" data-volume="0.62"></audio>
+      <audio id="vo4" class="clip" src="assets/vo/04.wav" data-start="8.24" data-duration="2.3" data-track-index="4" data-volume="0.66"></audio>
+      <audio id="vo5" class="clip" src="assets/vo/05.wav" data-start="10.66" data-media-start="0.2" data-duration="2.97" data-track-index="4" data-volume="0.86"></audio>
+
+      <!-- 配樂：第 0 秒就在。有人說話時壓小（0.42），痛點那句講完的 0.5 秒空檔浮起來一點（0.85），最後一句講完往上浮（1），最後 1 秒淡到 0。其他句子之間的空檔很短，不浮 -->
+      <audio id="bgm" class="clip" src="assets/bgm/track.mp3" data-start="0" data-duration="15.1" data-track-index="5" data-volume="0.54"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.42},{&quot;t&quot;:2.83,&quot;v&quot;:0.42},{&quot;t&quot;:2.95,&quot;v&quot;:0.85},{&quot;t&quot;:3.18,&quot;v&quot;:0.85},{&quot;t&quot;:3.33,&quot;v&quot;:0.42},{&quot;t&quot;:13.61,&quot;v&quot;:0.42},{&quot;t&quot;:13.9,&quot;v&quot;:1},{&quot;t&quot;:14.1,&quot;v&quot;:1},{&quot;t&quot;:15.08,&quot;v&quot;:0}]}]}"></audio>
+
+      <!-- 音效：只配在看得到的動作上。data-media-start 是裁掉檔案開頭的空白，起點就是畫面動作的那一刻 -->
+      <!-- 第一句：下面那張卡出現、蓋叉叉章 -->
+      <audio id="sfx-pop1" class="clip" src="assets/sfx/pop.mp3" data-start="1.21" data-media-start="0.1" data-duration="0.6" data-track-index="6" data-volume="0.32"></audio>
+      <audio id="sfx-pop2" class="clip" src="assets/sfx/pop.mp3" data-start="2.5" data-media-start="0.1" data-duration="0.6" data-track-index="6" data-volume="0.32"></audio>
+      <!-- 換幕 -->
+      <audio id="sfx-wh1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="3.05" data-media-start="0.05" data-duration="0.5" data-track-index="7" data-volume="0.24"></audio>
+      <!-- 第二句：手按快門、蓋勾勾章 -->
+      <audio id="sfx-click1" class="clip" src="assets/sfx/click-soft.mp3" data-start="4.62" data-media-start="0.03" data-duration="0.33" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="sfx-chime1" class="clip" src="assets/sfx/chime.mp3" data-start="4.79" data-media-start="0.4" data-duration="2" data-track-index="8" data-volume="0.65"></audio>
+      <!-- 第三句：星期五亮起來、分完蓋章 -->
+      <audio id="sfx-pop3" class="clip" src="assets/sfx/pop.mp3" data-start="6.2" data-media-start="0.1" data-duration="0.6" data-track-index="6" data-volume="0.32"></audio>
+      <audio id="sfx-pop4" class="clip" src="assets/sfx/pop.mp3" data-start="7.55" data-media-start="0.1" data-duration="0.6" data-track-index="6" data-volume="0.32"></audio>
+      <!-- 換幕（同一個聲音連續用，速度調一點點做變化） -->
+      <audio id="sfx-wh2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="8.05" data-media-start="0.05" data-duration="0.5" data-playback-rate="0.9" data-track-index="7" data-volume="0.24"></audio>
+      <!-- 第四句：日曆彈出來、交給會計師蓋章（節奏快，這裡的章用短的 pop，叮一聲留給頭尾兩次） -->
+      <audio id="sfx-pop5" class="clip" src="assets/sfx/pop.mp3" data-start="8.45" data-media-start="0.1" data-duration="0.6" data-track-index="6" data-volume="0.32"></audio>
+      <audio id="sfx-pop6" class="clip" src="assets/sfx/pop.mp3" data-start="10.07" data-media-start="0.1" data-duration="0.6" data-track-index="6" data-volume="0.32"></audio>
+      <!-- 換幕 -->
+      <audio id="sfx-wh3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="10.62" data-media-start="0.05" data-duration="0.5" data-playback-rate="1.1" data-track-index="7" data-volume="0.24"></audio>
+      <!-- 第五句：手點「加入」、蓋章、黃色長條彈出來 -->
+      <audio id="sfx-click2" class="clip" src="assets/sfx/click-soft.mp3" data-start="11.45" data-media-start="0.03" data-duration="0.33" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="sfx-chime2" class="clip" src="assets/sfx/chime.mp3" data-start="11.51" data-media-start="0.4" data-duration="2" data-track-index="8" data-volume="0.65"></audio>
+      <audio id="sfx-pop7" class="clip" src="assets/sfx/pop.mp3" data-start="12.17" data-media-start="0.1" data-duration="0.6" data-track-index="6" data-volume="0.32"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
